@@ -1,0 +1,565 @@
+/* GLOBAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center { text-align: center; }
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0; width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 50px; background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); z-index: 1000;
+}
+
+.logo { font-size: 24px; font-weight: bold; color: #e67e22; }
+.logo span { color: #2c3e50; }
+
+.nav-links { display: flex; list-style: none; }
+.nav-links li a {
+    text-decoration: none; color: #333; margin-left: 30px;
+    font-weight: 500; transition: 0.3s;
+}
+.nav-links li a:hover { color: #e67e22; }
+
+/* HERO SECTION */
+/* .hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1600&q=80') center/cover;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.hero-overlay {
+    text-align: center; color: white; background: rgba(0,0,0,0.5);
+    padding: 40px; border-radius: 10px;
+}
+
+.hero h1 { font-size: 50px; margin-bottom: 20px; }
+.btn-main {
+    display: inline-block; padding: 15px 35px; background: #e67e22;
+    color: white; text-decoration: none; border-radius: 50px; font-weight: bold;
+} */
+ /* Hero bóliminiń ulıwma kóriniwi */
+.hero {
+    position: relative;
+    height: 100vh; /* Ekran boyı menen teń boladı */
+    width: 100%;
+    /* Bul jerge súwret siltemesin qoyasız */
+    background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&q=80&w=1470&ixlib=rb-4.0.3'); 
+    background-size: cover; /* Súwret tolıq qaplap turıwı ushın */
+    background-position: center; /* Súwrettin oraylıq bólimin kórsetedi */
+    background-attachment: fixed; /* Parallaks effekti (skroll etkende súwret jıljımaydı) */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Súwret ústinen qara reńli qatlam (tekst oqılıwı ushın) */
+.hero-overlay {
+    background: rgba(0, 0, 0, 0.5); /* 50% qara tús */
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    backdrop-filter: blur(5px); /* Zamanagóy "shıyshe" effekti */
+}
+
+/* Tekstler ushın stiller */
+.hero-overlay h1 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.hero-overlay p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+}
+
+/* Túyme stili */
+.btn-main {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: #ff4d4d; /* Janıp turǵan qızıl tús */
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-main:hover {
+    background-color: #e60000;
+    transform: scale(1.1); /* Túyme ústine barǵanda sál úlkeyedi */
+}
+
+/* ABOUT SECTION */
+/* BIZ HAQQIMIZDA PREMIUM STIL */
+.about-premium {
+    padding: 120px 0;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.about-main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+/* Visual / Image Stack */
+.about-visual {
+    position: relative;
+}
+
+.image-stack {
+    position: relative;
+    padding: 20px;
+}
+
+.img-large {
+    width: 100%;
+    border-radius: 30px 0 30px 0;
+    box-shadow: 30px 30px 0 #f39c12; /* Altın reńli ramka effekti */
+    transition: 0.5s;
+}
+
+.experience-badge {
+    position: absolute;
+    bottom: -30px;
+    right: -10px;
+    background: #2c3e50;
+    color: white;
+    padding: 25px 35px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.experience-badge .years {
+    font-size: 45px;
+    font-weight: bold;
+    color: #f39c12;
+}
+
+.experience-badge .exp-text {
+    font-size: 14px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Text / Description */
+.gold-text {
+    color: #f39c12;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.about-description h2 {
+    font-size: 48px;
+    font-family: 'Playfair Display', serif;
+    color: #1a252f;
+    margin-bottom: 25px;
+    line-height: 1.2;
+}
+
+.lead-text {
+    font-size: 20px;
+    color: #2c3e50;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+.main-text {
+    color: #7f8c8d;
+    margin-bottom: 40px;
+    line-height: 1.8;
+}
+
+/* Features Grid */
+.about-features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.feat-card {
+    padding: 20px;
+    border-left: 4px solid #f39c12;
+    background: #fdf9f3;
+    transition: 0.3s;
+}
+
+.feat-card:hover {
+    background: #f39c12;
+    color: white;
+}
+
+.feat-card i {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #f39c12;
+}
+
+.feat-card:hover i { color: white; }
+
+.feat-card h4 { margin-bottom: 8px; text-transform: uppercase; font-size: 15px; }
+.feat-card p { font-size: 13px; opacity: 0.8; }
+
+/* Stats Bar */
+.about-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: #2c3e50;
+    padding: 50px;
+    border-radius: 20px;
+    color: white;
+    text-align: center;
+}
+
+.stat-box .number {
+    display: block;
+    font-size: 40px;
+    font-weight: bold;
+    color: #f39c12;
+}
+
+.stat-box .label {
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: #bdc3c7;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .about-main-grid { grid-template-columns: 1fr; gap: 60px; }
+    .about-stats-bar { grid-template-columns: 1fr 1fr; gap: 30px; }
+}
+/* MENU (AWQATLAR) SECTION */
+/* Ulıwma turaqlıqlar */
+.menu-section {
+    padding: 80px 10%;
+    background-color: #fffaf5; /* Jumsaq krem reńi */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3rem;
+    color: #2c3e50;
+    margin-bottom: 50px;
+    border-bottom: 3px solid #ff4d4d;
+    display: inline-block;
+    width: 100%;
+}
+
+.category-title {
+    font-size: 1.8rem;
+    color: #e67e22;
+    margin: 40px 0 20px 0;
+    text-transform: uppercase;
+    border-left: 5px solid #e67e22;
+    padding-left: 15px;
+}
+
+/* GRID SISTEMASI */
+.menu-grid {
+    display: grid;
+    /* Ekran kólemine qarap 1, 2 yamasa 3 qatar qıladı */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* HÁR BIR AWQAT QATARI */
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: white;
+    border-bottom: 1px dashed #ccc;
+    transition: 0.3s;
+}
+
+.menu-item:hover {
+    background-color: #fff0f0;
+    transform: translateX(10px); /* Ońǵa sál jıljiydı */
+}
+
+.menu-item h4 {
+    margin: 0;
+    font-weight: 500;
+    color: #333;
+}
+
+.menu-item span {
+    font-weight: bold;
+    color: #ff4d4d;
+}
+
+/* Telefonlar ushın beyimlesiw */
+@media (max-width: 600px) {
+    .menu-section {
+        padding: 40px 5%;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+}
+/* .menu-section { padding: 80px 0; background: #f9f9f9; }
+.section-title { font-size: 36px; margin-bottom: 40px; color: #2c3e50; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+.food-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+.food-img-box img { width: 100%; object-fit: cover; transition: 0.5s; }
+.food-card:hover img { transform: scale(1.1); }
+.food-info { padding: 20px; }
+.food-price { color: #e67e22; font-weight: bold; font-size: 20px; display: block; margin-top: 10px; } */
+
+/* GALLERY (GORIZONTAL SCROLL) */
+/* GALEREYA BİR QATARLI STİL */
+.gallery-full-page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #0f172a; /* Teren qara-kók fon */
+    color: white;
+    overflow: hidden;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-header h2 {
+    font-size: 45px;
+    font-family: 'Playfair Display', serif;
+    color: #f39c12;
+    margin-top: 10px;
+}
+
+.gallery-viewport {
+    width: 100%;
+    overflow-x: auto; /* Gorizontal skroll */
+    padding: 20px 0 50px 0;
+    -webkit-overflow-scrolling: touch; /* Mobil sırıw ushın */
+}
+
+/* Skrollbar dizaynı */
+.gallery-viewport::-webkit-scrollbar {
+    height: 6px;
+}
+.gallery-viewport::-webkit-scrollbar-track {
+    background: #1e293b;
+}
+.gallery-viewport::-webkit-scrollbar-thumb {
+    background: #f39c12;
+    border-radius: 10px;
+}
+
+.gallery-single-row {
+    display: flex;
+    padding-left: 50px;
+    padding-right: 50px;
+    gap: 30px; /* Súwretler arasındaǵı aralıq */
+}
+
+.gallery-item {
+    width: 450px; /* Súwret keńligi */
+    height: 550px; /* Súwret biyikligi */
+    flex-shrink: 0;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    transition: all 0.5s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Ústine kelgende efekt */
+.gallery-item:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 50px rgba(243, 156, 18, 0.2);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* Mobil variant ushın beyimlestiriw */
+@media (max-width: 768px) {
+    .gallery-item {
+        width: 300px;
+        height: 400px;
+    }
+    .gallery-header h2 {
+        font-size: 32px;
+    }
+}
+
+/* CONTACT SECTION */
+/* BAYLANIS TOLIQ BET STILI */
+.contact-full-page {
+    height: 100vh; /* Ekrandı tolıq iyeleydi */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f2f5;
+    padding: 40px 0;
+}
+
+.contact-container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 0 20px;
+}
+
+.contact-card-premium {
+    display: flex;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    min-height: 600px;
+}
+
+/* Sidebar (Sol tárep) */
+.contact-sidebar {
+    flex: 1;
+    background: #2c3e50;
+    color: white;
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.contact-sidebar h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    font-family: 'Playfair Display', serif;
+}
+
+.contact-desc {
+    color: #bdc3c7;
+    margin-bottom: 40px;
+}
+
+.info-items .item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.info-items i {
+    color: #e67e22;
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 22px;
+    margin-right: 20px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover { color: #e67e22; }
+
+/* Form Area (Oń tárep) */
+.contact-form-area {
+    flex: 1.5;
+    padding: 60px;
+    background: white;
+}
+
+.input-group {
+    margin-bottom: 25px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #34495e;
+}
+
+.input-group input, .input-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dce1e7;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus, .input-group textarea:focus {
+    border-color: #e67e22;
+    box-shadow: 0 0 8px rgba(230, 126, 34, 0.2);
+}
+
+/* Submit túymesi */
+.btn-submit-pro {
+    width: 100%;
+    padding: 16px;
+    background: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    transition: 0.4s;
+}
+
+.btn-submit-pro:hover {
+    background: #d35400;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(230, 126, 34, 0.3);
+}
+
+/* Responsive (Telefonlar ushın) */
+@media (max-width: 900px) {
+    .contact-full-page { height: auto; padding: 100px 20px; }
+    .contact-card-premium { flex-direction: column; }
+    .contact-sidebar { padding: 40px; }
+    .contact-form-area { padding: 40px; }
+}
